@@ -2,16 +2,6 @@
 
 import type { Parent, Student } from "../types/api";
 
-// Простий snake_case <-> camelCase mapper для потрібних об'єктів
-export const parentFromServer = (p: any): Parent => ({
-  id: p.id,
-  firstName: p.firstName ?? p.first_name,
-  lastName: p.lastName ?? p.last_name,
-  phone: p.phone,
-  email: p.email,
-  children: p.children ? p.children.map(studentFromServer) : undefined,
-});
-
 export const studentFromServer = (s: any): Student => ({
   id: s.id,
   firstName: s.firstName ?? s.first_name,
@@ -21,7 +11,15 @@ export const studentFromServer = (s: any): Student => ({
   parentId: s.parentId ?? s.parent_id ?? (s.parent?.id ?? 0),
 });
 
-// Для відправки на сервер — переводимо в snake_case
+export const parentFromServer = (p: any): Parent => ({
+  id: p.id,
+  firstName: p.firstName ?? p.first_name,
+  lastName: p.lastName ?? p.last_name,
+  phone: p.phone,
+  email: p.email,
+  children: p.children ? p.children.map(studentFromServer) : undefined,
+});
+
 export const parentToServerCreate = (p: Partial<Parent>) => ({
   first_name: p.firstName,
   last_name: p.lastName,

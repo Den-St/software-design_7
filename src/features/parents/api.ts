@@ -37,6 +37,10 @@ const deleteParent = async (id: number): Promise<void> => {
   await apiClient.delete(`/parents/${id}`);
 };
 
+const addParentToStudents = async ({ parentId, studentIds }: { parentId: number; studentIds: Array<number> }): Promise<void> => {
+  await apiClient.post(`/parents/${parentId}/students`, { student_ids: studentIds });
+};
+
 // React hooks
 export const useParents = () => useQuery<Array<Parent>>({ queryKey: ['parents'], queryFn: getParents });
 export const useParent = (id?: number) => useQuery<Parent>({ queryKey: ['parents', id], queryFn: () => getParentById(id!), enabled: !!id });
@@ -68,6 +72,13 @@ export const useDeleteParent = () => {
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['parents'] });
     },
+  });
+};
+
+export const useAddParentToStudents = () => {
+  return useMutation({
+    mutationFn: ({ parentId, studentIds }: { parentId: number; studentIds: Array<number> }) =>
+      addParentToStudents({ parentId, studentIds }),
   });
 };
 

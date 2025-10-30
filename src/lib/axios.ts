@@ -1,7 +1,6 @@
-// src/lib/axios.ts
 import axios from 'axios';
 
-const baseURL = 'http://localhost:4000';
+const baseURL = import.meta.env['VITE_API_BASE_URL'];
 
 const apiClient = axios.create({
   baseURL,
@@ -10,12 +9,10 @@ const apiClient = axios.create({
   },
 });
 
-// Інтерцептор відповіді
 apiClient.interceptors.response.use(
   (response) => response,
   (error) => {
     console.error('API Error:', error.response?.data || error.message);
-    // Тут можна викликати toast або global error handler
   }
 );
 

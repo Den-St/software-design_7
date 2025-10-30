@@ -1,13 +1,14 @@
 // src/features/students/pages/StudentCreatePage.tsx
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import  { type StudentCreateForm, StudentCreateSchema } from '../schemas';
+import { type StudentCreateForm, StudentCreateSchema } from '../schemas';
 import { useCreateStudent } from '../api';
 import { useNavigate } from '@tanstack/react-router';
 import { useParents } from '../../parents/api';
+import { ErrorMessage } from '../../../components/ErrorMessage';
 
 export function StudentCreatePage() {
-  const { data: parents } = useParents();
+  const { data: parents, error: parentsError } = useParents();
   const create = useCreateStudent();
   const navigate = useNavigate();
   const { register, handleSubmit, formState: { errors } } = useForm<StudentCreateForm>({
@@ -29,7 +30,12 @@ export function StudentCreatePage() {
 
   return (
     <div className="p-4">
-      <h1 className="text-2xl font-bold mb-4">Додати учня</h1>
+      <h1 className="text-2xl font-bold mb-4">Додати студента</h1>
+
+      {/* Render errors */}
+      <ErrorMessage error={parentsError} />
+      <ErrorMessage error={create.error} />
+
       <form className="space-y-4" onSubmit={handleSubmit(onSubmit)}>
         <div>
           <label htmlFor='firstName'>Ім'я</label>

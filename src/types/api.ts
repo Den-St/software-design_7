@@ -14,5 +14,5 @@ export type Student = {
   lastName: string;
   birthDate: string; // ISO string yyyy-mm-dd
   phone: string;
-  parentId: number;
+  parentId: number | null;
 };

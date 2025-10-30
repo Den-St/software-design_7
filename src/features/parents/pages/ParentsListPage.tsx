@@ -1,8 +1,9 @@
 import { Link } from '@tanstack/react-router';
 import { useDeleteParent, useParents } from '../api';
+import { ErrorMessage } from '../../../components/ErrorMessage';
 
 export function ParentsListPage() {
-  const { data: parents, isLoading, isError, error } = useParents();
+  const { data: parents, isLoading, error } = useParents();
   const deleteMutation = useDeleteParent();
 
   const handleDelete = (id: number) => {
@@ -12,7 +13,6 @@ export function ParentsListPage() {
   };
 
   if (isLoading) return <div>Завантаження...</div>;
-  if (isError) return <div>Помилка: {(error as any)?.message}</div>;
 
   return (
     <div className="p-4">
@@ -22,6 +22,10 @@ export function ParentsListPage() {
           Додати батька
         </Link>
       </div>
+
+      {/* Render errors */}
+      <ErrorMessage error={error} />
+      <ErrorMessage error={deleteMutation.error} />
 
       <table className="min-w-full bg-white">
         <thead>

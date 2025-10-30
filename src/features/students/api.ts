@@ -36,6 +36,15 @@ const deleteStudent = async (id: number): Promise<void> => {
   await apiClient.delete(`/students/${id}`);
 };
 
+const assignParentToStudents = async ({ parentId, studentIds }: { parentId: number; studentIds: Array<number> }): Promise<void> => {
+  await apiClient.post('/students/assign-parent', { parentId, studentIds });
+};
+
+const getStudentsWithoutParent = async (): Promise<Array<Student>> => {
+  const res: AxiosResponse = await apiClient.get('/students/without-parent');
+  return (res.data || []).map(studentFromServer);
+};
+
 // ✅ React Query hooks
 export const useStudents = () =>
   useQuery<Array<Student>>({
@@ -74,3 +83,16 @@ export const useDeleteStudent = () => {
     onSuccess: () => qc.invalidateQueries({ queryKey: ['students'] }),
   });
 };
+
+export const useAssignParentToStudents = () => {
+  return useMutation({
+    mutationFn: ({ parentId, studentIds }: { parentId: number; studentIds: Array<number> }) =>
+      assignParentToStudents({ parentId, studentIds }),
+  });
+};
+
+export const useStudentsWithoutParent = () =>
+  useQuery<Array<Student>>({
+    queryKey: ['students', 'without-parent'],
+    queryFn: getStudentsWithoutParent,
+  });

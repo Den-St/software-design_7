@@ -1,8 +1,9 @@
 import { Link } from '@tanstack/react-router';
 import { useDeleteStudent, useStudents } from '../api';
+import { ErrorMessage } from '../../../components/ErrorMessage';
 
 export function StudentsListPage() {
-  const { data: students, isLoading, isError, error } = useStudents();
+  const { data: students, isLoading, error } = useStudents();
   const deleteMutation = useDeleteStudent();
 
   const handleDelete = (id: number) => {
@@ -12,14 +13,17 @@ export function StudentsListPage() {
   };
 
   if (isLoading) return <div>Завантаження...</div>;
-  if (isError) return <div>Помилка: {(error as any)?.message}</div>;
 
   return (
     <div className="p-4">
       <div className="flex justify-between items-center mb-4">
-        <h1 className="text-2xl font-bold">Учні</h1>
-        <Link className="bg-blue-500 text-white px-4 py-2 rounded" to="/students/create">Додати учня</Link>
+        <h1 className="text-2xl font-bold">Студенти</h1>
+        <Link className="bg-blue-500 text-white px-4 py-2 rounded" to="/students/create">Додати студента</Link>
       </div>
+
+      {/* Render errors */}
+      <ErrorMessage error={error} />
+      <ErrorMessage error={deleteMutation.error} />
 
       <table className="min-w-full bg-white">
         <thead>
